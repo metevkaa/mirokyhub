@@ -1,0 +1,22 @@
+# Gradle / Android Studio
+.gradle/
+.kotlin/
+.idea/
+*.iml
+build/
+app/build/
+captures/
+local.properties
+
+# Signing material and local secrets
+*.jks
+*.keystore
+keystore.properties
+.env
+
+# Local build output (APKs live in GitHub Releases, not in git)
+dist/
+
+# OS junk
+.DS_Store
+Thumbs.db

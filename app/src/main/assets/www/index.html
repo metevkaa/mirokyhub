@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#FFF8F8">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>pebblehub</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Индикатор жеста «потянуть вниз для обновления». -->
+    <div id="pull-indicator" class="pull-indicator" aria-hidden="true">
+        <svg class="pull-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/>
+            <path d="M4 20v-4.5h4.5"/>
+            <path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/>
+            <path d="M20 4v4.5h-4.5"/>
+        </svg>
+    </div>
+
+    <main id="app" class="page">
+        <div id="refresh-bar" class="refresh-bar" aria-hidden="true"><span></span></div>
+
+        <header class="page-head">
+            <p class="eyebrow">METEVKAA · GITHUB</p>
+            <h1 id="page-title">Repositories</h1>
+            <p id="summary" class="summary">Loading releases…</p>
+        </header>
+
+        <div id="banner" class="banner-slot" aria-live="polite"></div>
+        <div id="content" class="content" aria-live="polite"></div>
+        <footer id="footer" class="footer"></footer>
+    </main>
+
+    <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+    <noscript>
+        <p style="padding:24px;text-align:center">JavaScript is required to load releases.</p>
+    </noscript>
+
+    <script src="logo-paths.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

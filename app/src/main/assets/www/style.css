@@ -1,0 +1,1123 @@
+/*
+ * pebblehub — Material 3 страница внутри WebView.
+ * Цветовые роли приходят из нативной оболочки (Material You) и подменяются
+ * как CSS-переменные. Значения ниже — запасная палитра для просмотра вне приложения.
+ */
+
+:root {
+    --primary: #79536A;
+    --on-primary: #FFFFFF;
+    --primary-container: #FFD8EA;
+    --on-primary-container: #2F1124;
+    --secondary: #6E5762;
+    --on-secondary: #FFFFFF;
+    --secondary-container: #F7D9E6;
+    --on-secondary-container: #27161F;
+    --tertiary: #7C5635;
+    --on-tertiary: #FFFFFF;
+    --tertiary-container: #FFDCC2;
+    --on-tertiary-container: #2E1500;
+    --background: #FFF8F8;
+    --on-background: #211A1D;
+    --surface: #FFF8F8;
+    --on-surface: #211A1D;
+    --surface-variant: #F0DEE4;
+    --on-surface-variant: #504348;
+    --inverse-surface: #372E32;
+    --inverse-on-surface: #FCEDF1;
+    --inverse-primary: #E9B9D2;
+    --error: #BA1A1A;
+    --on-error: #FFFFFF;
+    --error-container: #FFDAD6;
+    --on-error-container: #410002;
+    --outline: #82737A;
+    --outline-variant: #D4C2C8;
+    --scrim: #000000;
+    --surface-bright: #FFF8F8;
+    --surface-dim: #E2D7DA;
+    --surface-container-lowest: #FFFFFF;
+    --surface-container-low: #FCF1F4;
+    --surface-container: #F6EBEE;
+    --surface-container-high: #F0E5E9;
+    --surface-container-highest: #EADFE3;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #E9B9D2;
+        --on-primary: #452739;
+        --primary-container: #5E3D50;
+        --on-primary-container: #FFD8EA;
+        --secondary: #DCC0CC;
+        --on-secondary: #3F2C35;
+        --secondary-container: #57414C;
+        --on-secondary-container: #F7D9E6;
+        --tertiary: #EFBD94;
+        --on-tertiary: #48290D;
+        --tertiary-container: #623F21;
+        --on-tertiary-container: #FFDCC2;
+        --background: #191114;
+        --on-background: #EDE0E4;
+        --surface: #191114;
+        --on-surface: #EDE0E4;
+        --surface-variant: #504348;
+        --on-surface-variant: #D4C2C8;
+        --inverse-surface: #EDE0E4;
+        --inverse-on-surface: #372E32;
+        --inverse-primary: #79536A;
+        --error: #FFB4AB;
+        --on-error: #690005;
+        --error-container: #93000A;
+        --on-error-container: #FFDAD6;
+        --outline: #9D8C93;
+        --outline-variant: #504348;
+        --scrim: #000000;
+        --surface-bright: #40373A;
+        --surface-dim: #191114;
+        --surface-container-lowest: #130C0E;
+        --surface-container-low: #211A1D;
+        --surface-container: #251E21;
+        --surface-container-high: #30282B;
+        --surface-container-highest: #3B3236;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--surface);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--surface);
+    color: var(--on-surface);
+    font-family: Roboto, "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: var(--primary);
+}
+
+svg {
+    display: block;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+}
+
+/* ---------- Каркас страницы ---------- */
+
+.page {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+    transition: transform 0.26s cubic-bezier(0.2, 0, 0, 1);
+    will-change: transform;
+}
+
+.page.dragging {
+    transition: none;
+}
+
+.page-head {
+    padding: 8px 6px 20px;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0;
+    color: var(--on-surface);
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.summary {
+    margin: 8px 0 0;
+    color: var(--on-surface-variant);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+/* ---------- Тонкая полоса обновления и pull-to-refresh ---------- */
+
+.refresh-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    height: 3px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.refresh-bar.active {
+    opacity: 1;
+}
+
+.refresh-bar span {
+    display: block;
+    width: 42%;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--primary);
+    animation: refresh-slide 1.25s ease-in-out infinite;
+}
+
+@keyframes refresh-slide {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(350%); }
+}
+
+.pull-indicator {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface-container-high);
+    color: var(--on-surface-variant);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -58px) scale(0.8);
+    transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.2, 0, 0, 1), background-color 0.18s ease, color 0.18s ease;
+}
+
+.pull-indicator.visible {
+    opacity: 1;
+}
+
+.pull-indicator.dragging {
+    transition: none;
+}
+
+.pull-indicator.ready {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+}
+
+.pull-indicator.refreshing {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+}
+
+.pull-indicator.refreshing .pull-icon {
+    animation: spin 0.9s linear infinite;
+}
+
+.pull-icon {
+    width: 20px;
+    height: 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- Плашка с ошибкой обновления (данные из кеша остаются на экране) ---------- */
+
+.banner-slot {
+    margin-bottom: 16px;
+}
+
+.banner-slot:empty {
+    margin-bottom: 0;
+}
+
+.banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    background: var(--error-container);
+    color: var(--on-error-container);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.banner > svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+}
+
+.banner strong {
+    display: block;
+    margin-bottom: 1px;
+    font-weight: 600;
+}
+
+.banner span {
+    display: block;
+}
+
+/* ---------- Секция репозитория ---------- */
+
+.repo {
+    margin-bottom: 28px;
+}
+
+.repo-head {
+    padding: 0 6px 12px;
+}
+
+.repo-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.repo-name {
+    margin: 0;
+    color: var(--on-surface);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.repo-count {
+    margin-left: auto;
+    color: var(--on-surface-variant);
+    font-size: 12.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+/* ---------- Карточка релиза ---------- */
+
+.release {
+    margin-bottom: 12px;
+    padding: 18px 18px 14px;
+    border: 1px solid var(--outline-variant);
+    border-radius: 24px;
+    background: var(--surface-container-low);
+    animation: card-in 0.32s cubic-bezier(0.2, 0, 0, 1) both;
+    animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+@keyframes card-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+.release-title {
+    margin: 0;
+    color: var(--on-surface);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Markdown описания релиза ---------- */
+
+.notes-wrap {
+    margin-top: 2px;
+}
+
+/* Описание скрыто по умолчанию и открывается кнопкой «Показать полностью». */
+.notes {
+    margin-top: 10px;
+    color: var(--on-surface-variant);
+    font-size: 14px;
+    line-height: 1.58;
+    overflow-wrap: anywhere;
+}
+
+.notes > :first-child {
+    margin-top: 0;
+}
+
+.notes > :last-child {
+    margin-bottom: 0;
+}
+
+.notes p {
+    margin: 0 0 0.65em;
+}
+
+.notes h1,
+.notes h2,
+.notes h3,
+.notes h4 {
+    margin: 0.95em 0 0.35em;
+    color: var(--on-surface);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.notes h1 { font-size: 18px; }
+.notes h2 { font-size: 16px; }
+.notes h3,
+.notes h4 { font-size: 14.5px; }
+
+.notes ul,
+.notes ol {
+    margin: 0 0 0.65em;
+    padding-left: 1.3em;
+}
+
+.notes li {
+    margin: 0.22em 0;
+}
+
+.notes li::marker {
+    color: var(--primary);
+}
+
+.notes strong {
+    color: var(--on-surface);
+    font-weight: 600;
+}
+
+.notes em {
+    font-style: italic;
+}
+
+.notes del {
+    opacity: 0.75;
+}
+
+.notes code {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+    font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+}
+
+.notes pre {
+    margin: 0 0 0.65em;
+    padding: 10px 12px;
+    overflow-x: auto;
+    border-radius: 12px;
+    background: var(--surface-container-high);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.notes pre code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+    overflow-wrap: normal;
+    white-space: pre;
+}
+
+.notes a {
+    color: var(--primary);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.notes a:active {
+    opacity: 0.7;
+}
+
+.notes hr {
+    margin: 14px 0;
+    border: none;
+    border-top: 1px solid var(--outline-variant);
+}
+
+.notes blockquote {
+    margin: 0 0 0.65em;
+    padding: 2px 0 2px 12px;
+    border-left: 3px solid var(--primary);
+}
+
+.notes-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    margin: 2px 0 0 -10px;
+    padding: 0 12px 0 10px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notes-toggle:active {
+    background: var(--secondary-container);
+}
+
+.notes-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.notes-toggle svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease;
+}
+
+.notes-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+/* ---------- Главный файл релиза и кнопка «Другие файлы» ---------- */
+
+.primary-assets {
+    margin-top: 14px;
+}
+
+.asset.primary {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+}
+
+.asset.primary:hover,
+.asset.primary:active {
+    background: var(--primary-container);
+    filter: brightness(0.98);
+}
+
+.asset.primary .asset-icon {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.asset.primary .asset-name {
+    color: var(--on-primary-container);
+}
+
+.asset.primary .asset-meta {
+    color: var(--on-primary-container);
+    opacity: 0.78;
+}
+
+.asset.primary .asset-action {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.more-files-wrap {
+    margin-top: 10px;
+}
+
+.more-files-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 12px 0 10px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--primary);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.more-files-toggle:hover,
+.more-files-toggle:active {
+    background: var(--surface-container-high);
+}
+
+.more-files-toggle:active {
+    transform: scale(0.98);
+}
+
+.more-files-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.more-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+}
+
+.more-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.more-chevron {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--on-surface-variant);
+    transition: transform 0.2s ease;
+}
+
+.more-files-toggle[aria-expanded="true"] .more-chevron {
+    transform: rotate(180deg);
+}
+
+.other-files {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* ---------- Кнопка «Прошлые релизы» ---------- */
+
+.past-wrap {
+    margin-top: 2px;
+}
+
+.past-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--outline-variant);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--on-surface);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.past-toggle:hover {
+    background: var(--surface-container-high);
+}
+
+.past-toggle:active {
+    background: var(--surface-container-high);
+    transform: scale(0.99);
+}
+
+.past-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.past-icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--primary);
+}
+
+.past-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.past-chevron {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-left: auto;
+    color: var(--on-surface-variant);
+    transition: transform 0.2s ease;
+}
+
+.past-toggle[aria-expanded="true"] .past-chevron {
+    transform: rotate(180deg);
+}
+
+.past-list {
+    margin-top: 12px;
+}
+
+.past-list .release:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Список файлов релиза ---------- */
+
+.assets {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.asset {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 12px 10px 10px;
+    border: none;
+    border-radius: 18px;
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.asset:hover {
+    background: var(--surface-container-highest);
+}
+
+.asset:active {
+    background: var(--surface-container-highest);
+    transform: scale(0.985);
+}
+
+.asset:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.asset-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+}
+
+.asset-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.asset-icon.kind-source {
+    background: var(--tertiary-container);
+    color: var(--on-tertiary-container);
+}
+
+.asset-icon.kind-other {
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+}
+
+.asset-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.asset-name {
+    color: var(--on-surface);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.asset-meta {
+    color: var(--on-surface-variant);
+    font-size: 12.5px;
+    line-height: 1.35;
+}
+
+.asset-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--on-primary);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.asset-action svg {
+    width: 20px;
+    height: 20px;
+}
+
+.asset:hover .asset-action {
+    transform: translateY(1px) scale(1.03);
+}
+
+.asset.is-downloading {
+    opacity: 0.82;
+    pointer-events: none;
+}
+
+.asset.is-downloading .asset-action svg {
+    display: none;
+}
+
+.asset.is-downloading .asset-action::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* ---------- Подвал и подсказки ---------- */
+
+.footer {
+    margin-top: 28px;
+    padding: 0 8px 8px;
+    color: var(--on-surface-variant);
+    font-size: 12.5px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.footer:empty {
+    display: none;
+}
+
+.footer-refresh {
+    display: block;
+}
+
+.footer-refresh svg {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: -2px;
+}
+
+/* ---------- Скелетон загрузки ---------- */
+
+.skeleton {
+    pointer-events: none;
+}
+
+.sk {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--surface-container-high);
+}
+
+.sk::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, rgba(128, 128, 128, 0.16), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    to { transform: translateX(100%); }
+}
+
+.sk-repo {
+    width: 42%;
+    height: 22px;
+    margin: 2px 6px 10px;
+}
+
+.sk-card {
+    margin-bottom: 12px;
+    padding: 18px;
+    border: 1px solid var(--outline-variant);
+    border-radius: 24px;
+    background: var(--surface-container-low);
+}
+
+.sk-title {
+    width: 62%;
+    height: 24px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+}
+
+.sk-toggle {
+    width: 132px;
+    height: 36px;
+    margin-bottom: 16px;
+    border-radius: 999px;
+}
+
+.sk-asset {
+    height: 64px;
+    border-radius: 18px;
+}
+
+/* ---------- Пустое состояние и ошибка ---------- */
+
+.state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 38px 22px 34px;
+    border: 1px solid var(--outline-variant);
+    border-radius: 28px;
+    background: var(--surface-container-low);
+    text-align: center;
+}
+
+.state-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+    margin-bottom: 18px;
+    border-radius: 30px;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+}
+
+.state-art svg {
+    width: 68px;
+    height: 68px;
+}
+
+.state-art.error {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--error-container);
+    color: var(--on-error-container);
+}
+
+.state-art.error svg {
+    width: 34px;
+    height: 34px;
+}
+
+.state-title {
+    margin: 0 0 6px;
+    color: var(--on-surface);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.state-text {
+    max-width: 340px;
+    margin: 0;
+    color: var(--on-surface-variant);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.state-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    margin-top: 18px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+.state-btn:active {
+    opacity: 0.9;
+    transform: scale(0.97);
+}
+
+.state-btn:disabled {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.state-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.state-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- Snackbar ---------- */
+
+.snackbar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+    width: max-content;
+    max-width: min(440px, calc(100vw - 32px));
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: var(--inverse-surface);
+    color: var(--inverse-on-surface);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    font-size: 13.5px;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 24px);
+    transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.snackbar.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- Адаптивность ---------- */
+
+@media (min-width: 600px) {
+    .page {
+        padding: 24px 24px 40px;
+    }
+
+    .page-head {
+        padding: 8px 6px 24px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    .release {
+        padding: 22px 22px 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .page-head {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .release {
+        padding: 16px 14px 12px;
+        border-radius: 22px;
+    }
+
+    .asset {
+        gap: 10px;
+        padding-right: 10px;
+    }
+
+    .asset-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+
+    .asset-action {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
