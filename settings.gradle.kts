@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "pebblehub"
+rootProject.name = "mirokyhub"
 include(":app")

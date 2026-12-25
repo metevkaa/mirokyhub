@@ -1,4 +1,4 @@
-package org.metevka.releases.ui
+package org.mirokyhub.app.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -40,11 +40,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.metevka.releases.BuildConfig
-import org.metevka.releases.R
-import org.metevka.releases.UiState
-import org.metevka.releases.data.AppUpdate
-import org.metevka.releases.download.DownloadStates
+import org.mirokyhub.app.BuildConfig
+import org.mirokyhub.app.R
+import org.mirokyhub.app.UiState
+import org.mirokyhub.app.data.AppUpdate
+import org.mirokyhub.app.download.DownloadStates
 
 /** Настройки: язык и обновление приложения тем же путём, что и обычные файлы. */
 @OptIn(ExperimentalMaterial3Api::class)

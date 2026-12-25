@@ -1,4 +1,4 @@
-package org.metevka.releases
+package org.mirokyhub.app
 
 import android.app.Application
 import androidx.lifecycle.ViewModel
@@ -13,11 +13,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.metevka.releases.data.AppUpdate
-import org.metevka.releases.data.GitHubApiException
-import org.metevka.releases.data.GitHubReleasesRepository
-import org.metevka.releases.data.RepoReleases
-import org.metevka.releases.data.ReleasesCache
+import org.mirokyhub.app.data.AppUpdate
+import org.mirokyhub.app.data.GitHubApiException
+import org.mirokyhub.app.data.GitHubReleasesRepository
+import org.mirokyhub.app.data.RepoReleases
+import org.mirokyhub.app.data.ReleasesCache
 
 enum class LoadError { NETWORK, RATE_LIMITED, NOT_FOUND, SERVER, OTHER }
 

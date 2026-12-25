@@ -1,5 +1,5 @@
 /*
- * pebblehub — локальная страница внутри WebView.
+ * mirokyhub — локальная страница внутри WebView.
  * Данные приходят из Android через ReleasesUI.applyState(json);
  * обратно уходят AndroidReleases.requestRefresh(), .download(url, name, folder) и .open(url).
  */

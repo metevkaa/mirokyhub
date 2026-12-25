@@ -1,4 +1,4 @@
-package org.metevka.releases.data
+package org.mirokyhub.app.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -215,10 +215,10 @@ class GitHubReleasesRepository {
 
     companion object {
         const val OWNER = "metevkaa"
-        const val APP_REPO = "pebblehub"
+        const val APP_REPO = "mirokyhub"
 
         private const val API_BASE = "https://api.github.com"
-        private const val USER_AGENT = "Pebblehub/0.1.0 (Android)"
+        private const val USER_AGENT = "Mirokyhub/0.1.1 (Android)"
 
         private fun encodeSegment(value: String): String =
             URLEncoder.encode(value, "UTF-8").replace("+", "%20")

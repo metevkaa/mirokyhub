@@ -1,4 +1,4 @@
-package org.metevka.releases.ui
+package org.mirokyhub.app.ui
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

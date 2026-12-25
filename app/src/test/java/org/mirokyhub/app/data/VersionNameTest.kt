@@ -1,4 +1,4 @@
-package org.metevka.releases.data
+package org.mirokyhub.app.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

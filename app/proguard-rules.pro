@@ -1,5 +1,5 @@
 # JS bridge methods are called by name.
--keepclassmembers class org.metevka.releases.web.WebBridge {
+-keepclassmembers class org.mirokyhub.app.web.WebBridge {
     @android.webkit.JavascriptInterface <methods>;
 }
 

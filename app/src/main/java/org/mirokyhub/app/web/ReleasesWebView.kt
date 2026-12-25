@@ -1,4 +1,4 @@
-package org.metevka.releases.web
+package org.mirokyhub.app.web
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException

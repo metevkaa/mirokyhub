@@ -1,4 +1,4 @@
-package org.metevka.releases.data
+package org.mirokyhub.app.data
 
 import org.json.JSONArray
 import org.json.JSONObject
@@ -105,7 +105,7 @@ data class RepoReleases(
 }
 
 /**
- * Последний релиз приложения (репозиторий pebblehub). [differs] — версия отличается от установленной.
+ * Последний релиз приложения (репозиторий mirokyhub). [differs] — версия отличается от установленной.
  */
 data class AppUpdate(
     val latestVersion: String,

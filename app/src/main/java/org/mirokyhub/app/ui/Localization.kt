@@ -1,4 +1,4 @@
-package org.metevka.releases.ui
+package org.mirokyhub.app.ui
 
 /** Строки нативной оболочки. По умолчанию английский, русский включается в настройках. */
 data class AppStrings(

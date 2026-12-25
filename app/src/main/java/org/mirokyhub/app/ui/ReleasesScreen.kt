@@ -1,4 +1,4 @@
-package org.metevka.releases.ui
+package org.mirokyhub.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -52,13 +52,13 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.json.JSONArray
 import org.json.JSONObject
-import org.metevka.releases.LoadError
-import org.metevka.releases.R
-import org.metevka.releases.ReleasesViewModel
-import org.metevka.releases.UiState
-import org.metevka.releases.data.AppUpdate
-import org.metevka.releases.download.DownloadStates
-import org.metevka.releases.web.ReleasesWebView
+import org.mirokyhub.app.LoadError
+import org.mirokyhub.app.R
+import org.mirokyhub.app.ReleasesViewModel
+import org.mirokyhub.app.UiState
+import org.mirokyhub.app.data.AppUpdate
+import org.mirokyhub.app.download.DownloadStates
+import org.mirokyhub.app.web.ReleasesWebView
 
 @Composable
 fun ReleasesScreen(

@@ -1,4 +1,4 @@
-package org.metevka.releases.data
+package org.mirokyhub.app.data
 
 import android.content.Context
 import org.json.JSONArray

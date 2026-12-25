@@ -1,4 +1,4 @@
-package org.metevka.releases.download
+package org.mirokyhub.app.download
 
 import android.Manifest
 import android.app.DownloadManager
@@ -19,9 +19,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import org.metevka.releases.SettingsStore
-import org.metevka.releases.data.AppUpdate
-import org.metevka.releases.ui.stringsFor
+import org.mirokyhub.app.SettingsStore
+import org.mirokyhub.app.data.AppUpdate
+import org.mirokyhub.app.ui.stringsFor
 
 /** Скачивание, открытие файлов и установка обновлений. Общий путь для ленты и настроек. */
 class DownloadCoordinator(
@@ -90,8 +90,8 @@ class DownloadCoordinator(
             openExternal(update.releaseUrl)
             return
         }
-        val apkName = update.apkName ?: "pebblehub-${update.latestVersion}.apk"
-        val raw = download(apkUrl, apkName, "pebblehub/${update.latestVersion}")
+        val apkName = update.apkName ?: "mirokyhub-${update.latestVersion}.apk"
+        val raw = download(apkUrl, apkName, "mirokyhub/${update.latestVersion}")
         val result = parse(raw)
         val strings = stringsFor(settings.uiLanguage)
         if (result?.optBoolean("ok") == true) {

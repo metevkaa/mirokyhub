@@ -1,4 +1,4 @@
-package org.metevka.releases
+package org.mirokyhub.app
 
 import android.content.Intent
 import android.os.Bundle
@@ -16,14 +16,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.metevka.releases.data.ReleasesCache
-import org.metevka.releases.download.DownloadCoordinator
-import org.metevka.releases.download.DownloadStore
-import org.metevka.releases.ui.ReleasesScreen
-import org.metevka.releases.ui.ReleasesTheme
-import org.metevka.releases.ui.stringsFor
-import org.metevka.releases.web.ReleasesWebView
-import org.metevka.releases.web.WebBridge
+import org.mirokyhub.app.data.ReleasesCache
+import org.mirokyhub.app.download.DownloadCoordinator
+import org.mirokyhub.app.download.DownloadStore
+import org.mirokyhub.app.ui.ReleasesScreen
+import org.mirokyhub.app.ui.ReleasesTheme
+import org.mirokyhub.app.ui.stringsFor
+import org.mirokyhub.app.web.ReleasesWebView
+import org.mirokyhub.app.web.WebBridge
 
 class MainActivity : ComponentActivity() {
 

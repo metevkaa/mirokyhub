@@ -1,4 +1,4 @@
-package org.metevka.releases.download
+package org.mirokyhub.app.download
 
 import android.app.DownloadManager
 import android.content.Context
@@ -9,12 +9,12 @@ import java.net.URLConnection
 
 /**
  * Скачивание ассетов публичных релизов (и APK обновления приложения) через системный DownloadManager.
- * Файлы попадают в «Загрузки/MetevkaReleases/<репозиторий>/<тег>/<файл>».
+ * Файлы попадают в «Загрузки/MirokyHub/<репозиторий>/<тег>/<файл>».
  * Никаких токенов и заголовков авторизации: только публичные HTTPS-ссылки GitHub.
  */
 object Downloader {
 
-    private const val ROOT_FOLDER = "MetevkaReleases"
+    private const val ROOT_FOLDER = "MirokyHub"
 
     fun isAllowedUrl(url: String): Boolean {
         val parsed = runCatching { URL(url) }.getOrNull() ?: return false

@@ -6,7 +6,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// Подпись release: переменные METEVKA_RELEASES_* или строки metevkaReleases.* в local.properties.
+// Подпись release: переменные MIROKYHUB_* или строки mirokyhub.* в local.properties.
 val keystoreProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -15,23 +15,23 @@ val keystoreProps = Properties().apply {
 fun signingValue(propName: String, envName: String): String =
     System.getenv(envName)?.takeIf { it.isNotBlank() } ?: keystoreProps.getProperty(propName, "").trim()
 
-val releaseStorePath = signingValue("metevkaReleases.storeFile", "METEVKA_RELEASES_STORE_FILE")
-val releaseStorePassword = signingValue("metevkaReleases.storePassword", "METEVKA_RELEASES_STORE_PASSWORD")
-val releaseKeyAlias = signingValue("metevkaReleases.keyAlias", "METEVKA_RELEASES_KEY_ALIAS")
-val releaseKeyPassword = signingValue("metevkaReleases.keyPassword", "METEVKA_RELEASES_KEY_PASSWORD")
+val releaseStorePath = signingValue("mirokyhub.storeFile", "MIROKYHUB_STORE_FILE")
+val releaseStorePassword = signingValue("mirokyhub.storePassword", "MIROKYHUB_STORE_PASSWORD")
+val releaseKeyAlias = signingValue("mirokyhub.keyAlias", "MIROKYHUB_KEY_ALIAS")
+val releaseKeyPassword = signingValue("mirokyhub.keyPassword", "MIROKYHUB_KEY_PASSWORD")
 val hasReleaseSigning = listOf(releaseStorePath, releaseStorePassword, releaseKeyAlias, releaseKeyPassword).all { it.isNotBlank() }
 
 android {
-    namespace = "org.metevka.releases"
+    namespace = "org.mirokyhub.app"
     compileSdk = 35
     buildToolsVersion = "35.0.0"
 
     defaultConfig {
-        applicationId = "org.metevka.releases"
+        applicationId = "org.mirokyhub.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
 
     signingConfigs {
